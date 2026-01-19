@@ -27,6 +27,12 @@
             <artifactId>udp-xo-query-extension</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/com.sdl.delivery/udp-discovery-client -->
+        <dependency>
+            <groupId>com.sdl.delivery</groupId>
+            <artifactId>udp-discovery-client</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

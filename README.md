@@ -2,12 +2,30 @@ UDP Content XO Module:
 ---------------------
 
 udp-xo-query-extension is a Tridion Sites Unified Delivery Platform (UDP) module that adds a custom GraphQL query for promotions.
-It introduces the xoPromotion GraphQL type, fetching promotion data from Opensearch instead of the default Tridion Content Broker.
+It introduces the xoPromotion & xoPage GraphQL type, fetching promotion data from Opensearch instead of the default Tridion Content Broker.
 
 Features:
 --------
 
-> New GraphQL query: xoPromotion.
+xoPage:
+------
+> GraphQL query: xoPage.
+
+> Returns:
+
+	a) Region Name.
+
+	b) Component details. (Return XO Component when XO Enabled)
+	
+	c) Component Template details. (Return XO Component Template when XO Enabled)
+
+> Connects securely to Opensearch with configurable credentials.
+
+> Integrated with UDP Content Service
+
+xoPromotion:
+-----------
+> GraphQL query: xoPromotion.
 
 > Returns:
 
@@ -23,7 +41,9 @@ Features:
 Configuration:
 -------------
 
-> The module reads connection details from "application.properties" (Content Service).
+> The module reads connection details from "application.properties" (Content Service) for xoPromotion.
+> The module reads connection details from "Discovery Capability" for xoPage.
+
 
 Installation:
 ------------
@@ -44,6 +64,9 @@ Installation:
 
 Example GraphQL Query:
 ---------------------
+
+xoPromotion:
+------------
 
 		{
 		  xoPromotion {
@@ -84,3 +107,63 @@ Output Example:
 	  }
 	}
   }
+  
+xoPage:
+------
+
+{
+  xoPage(
+    namespaceId: 1
+    publicationId: 7
+    url: "/index.html"
+    contextData: [
+      {type: STRING, uri: "taf:claim:visitor:segment", value: "Polycrystalline"}
+    ]
+  ) {
+    containerItems {
+      ... on ComponentPresentation {
+        regions{
+          name
+        }
+        component {
+          title
+        }
+        componentTemplate {
+          title
+        }
+      }
+    }
+  }
+}
+
+Output Example:
+--------------
+{
+  "data": {
+    "xoPage": {
+      "containerItems": [
+        {
+          "regions": [],
+          "component": {
+            "title": "Polycrystalline interest"
+          },
+          "componentTemplate": {
+            "title": "Hero [SmartTarget:Hero]"
+          }
+        },
+        {
+          "regions": [
+            {
+              "name": "Product Region"
+            }
+          ],
+          "component": {
+            "title": "LightSolar CI Offering"
+          },
+          "componentTemplate": {
+            "title": "Product List Item"
+          }
+        }
+		.........
+	}
+}

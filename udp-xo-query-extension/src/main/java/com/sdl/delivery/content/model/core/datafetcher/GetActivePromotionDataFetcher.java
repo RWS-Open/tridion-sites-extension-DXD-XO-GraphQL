@@ -40,7 +40,7 @@ public class GetActivePromotionDataFetcher extends AbstractDataFetcher<Promotion
         String promotionId = environment.getArgument("promotionId");
         OkHttpClient client = new OkHttpClient();
         Request homeRequest = new Request.Builder()
-                .url(osEndpoint+"/home")
+                .url(osEndpoint + "/home")
                 .get()
                 .header("User-Agent",
                         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/137.0.0.0 Safari/537.36")
@@ -61,7 +61,7 @@ public class GetActivePromotionDataFetcher extends AbstractDataFetcher<Promotion
                 .collect(Collectors.joining("; "));
 
         Request request = new Request.Builder()
-                .url(osEndpoint+"/api/claims")
+                .url(osEndpoint + "/api/claims")
                 .get()
                 .header("Cookie", cookieHeader)
                 .addHeader("User-Agent",
