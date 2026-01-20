@@ -15,6 +15,8 @@ public class ServiceClientUtil {
         return scheme + "://" + host + ":" + port;
     }
 
+
+
     public static String getAuthHeader() {
         String username = AppPropertiesReader.getProperty("os.username");
         String password = AppPropertiesReader.getProperty("os.password");
